@@ -5,6 +5,20 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>SAM Private Ltd</title>
   <style>
+    :root {
+      --bg: #050814;
+      --bg-2: #09111f;
+      --panel: rgba(12, 20, 35, 0.74);
+      --panel-strong: rgba(10, 17, 31, 0.92);
+      --line: rgba(140, 245, 255, 0.16);
+      --text: #eaf4ff;
+      --muted: #9db0c8;
+      --accent: #47f0ff;
+      --accent-2: #7dff8b;
+      --accent-3: #ffd166;
+      --shadow: 0 22px 70px rgba(0, 0, 0, 0.38);
+    }
+
     * {
       box-sizing: border-box;
     }
@@ -15,14 +29,18 @@
 
     body {
       margin: 0;
-      font-family: Arial, Helvetica, sans-serif;
-      color: #e8eef2;
-      background: #181c20;
+      font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(71, 240, 255, 0.18), transparent 30%),
+        radial-gradient(circle at 85% 15%, rgba(125, 255, 139, 0.14), transparent 28%),
+        linear-gradient(180deg, var(--bg), var(--bg-2));
       line-height: 1.6;
     }
 
     a {
       color: inherit;
+      text-decoration: none;
     }
 
     .site-header {
@@ -34,9 +52,10 @@
       justify-content: space-between;
       gap: 24px;
       padding: 14px 6%;
-      background: rgba(31, 36, 41, 0.96);
-      border-bottom: 1px solid #3a424a;
-      box-shadow: 0 6px 22px rgba(20, 38, 52, 0.08);
+      background: linear-gradient(180deg, rgba(8, 12, 24, 0.92), rgba(8, 12, 24, 0.72));
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(18px);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.22);
     }
 
     .brand {
@@ -45,8 +64,9 @@
       gap: 12px;
       min-width: 210px;
       font-weight: 800;
-      letter-spacing: 0;
-      color: #0d5d63;
+      letter-spacing: 0.08em;
+      color: var(--text);
+      text-transform: uppercase;
     }
 
     .brand-media,
@@ -55,25 +75,93 @@
       place-items: center;
       overflow: hidden;
       background: transparent;
-      border: 0;
-      border-radius: 50%;
     }
 
     .brand-media {
-      width: 56px;
-      height: 56px;
-      border-radius: 50%;
+      width: 58px;
+      height: 58px;
+      position: relative;
       flex: 0 0 auto;
+      border-radius: 50%;
+      background: rgba(4, 13, 24, 0.3);
+      box-shadow: 0 0 24px rgba(71, 240, 255, 0.18);
+      border: 1px solid rgba(140, 245, 255, 0.16);
+      overflow: hidden;
     }
 
-    .brand-media video,
-    .hero-media video,
     .brand-media img,
-    .hero-media img {
+    .brand-media video,
+    .hero-media img,
+    .hero-media video {
       width: 100%;
       height: 100%;
       object-fit: cover;
+      padding: 0;
       border-radius: 50%;
+    }
+
+    .hero-media {
+      position: relative;
+      z-index: 1;
+      width: min(100%, 420px);
+      aspect-ratio: 1;
+      justify-self: center;
+      border-radius: 28px;
+      background:
+        radial-gradient(circle at 30% 30%, rgba(71, 240, 255, 0.18), transparent 35%),
+        radial-gradient(circle at 70% 70%, rgba(125, 255, 139, 0.14), transparent 32%),
+        linear-gradient(180deg, rgba(8, 14, 28, 0.9), rgba(8, 14, 28, 0.55));
+      border: 1px solid rgba(140, 245, 255, 0.16);
+      box-shadow: var(--shadow);
+      perspective: 1200px;
+    }
+
+    .hero-logo {
+      width: min(66vw, 250px);
+      height: min(66vw, 250px);
+      position: relative;
+      border-radius: 50%;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 30% 30%, rgba(71, 240, 255, 0.18), transparent 35%),
+        radial-gradient(circle at 70% 70%, rgba(125, 255, 139, 0.14), transparent 32%),
+        linear-gradient(180deg, rgba(8, 14, 28, 0.9), rgba(8, 14, 28, 0.55));
+      border: 1px solid rgba(140, 245, 255, 0.16);
+      box-shadow: var(--shadow);
+    }
+
+    .logo-sat {
+      position: absolute;
+      inset: 14%;
+      display: grid;
+      place-items: center;
+      animation: logo-roll 7s linear infinite;
+      transform-origin: center center;
+      will-change: transform;
+    }
+
+    .logo-sat img,
+    .logo-sat video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      padding: 0;
+      border-radius: 50%;
+      background: rgba(4, 13, 24, 0.42);
+      border: 1px solid rgba(140, 245, 255, 0.2);
+      box-shadow:
+        0 0 22px rgba(71, 240, 255, 0.22),
+        inset 0 0 18px rgba(255, 255, 255, 0.08);
+      filter: drop-shadow(0 0 18px rgba(71, 240, 255, 0.25));
+    }
+
+    .logo-sat video {
+      padding: 0;
+    }
+
+    @keyframes logo-roll {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
     }
 
     .nav-links {
@@ -85,16 +173,17 @@
 
     .nav-links a {
       padding: 8px 10px;
-      color: #d8e1e7;
-      text-decoration: none;
+      color: var(--muted);
       font-size: 15px;
       font-weight: 700;
-      border-radius: 6px;
+      border-radius: 999px;
+      border: 1px solid transparent;
     }
 
     .nav-links a:hover {
-      color: #9ce8e1;
-      background: #2b3339;
+      color: var(--text);
+      background: rgba(71, 240, 255, 0.08);
+      border-color: rgba(71, 240, 255, 0.18);
     }
 
     .hero {
@@ -106,24 +195,23 @@
       align-items: center;
       gap: 48px;
       padding: 64px 6% 48px;
-      background: #020403;
       color: #ffffff;
     }
 
     .hero::before {
       content: "";
       position: absolute;
-      inset: auto -10% 0;
-      height: 46%;
+      inset: auto -12% -4% -12%;
+      height: 58%;
       background:
-        radial-gradient(ellipse at 18% 96%, rgba(40, 255, 79, 0.7) 0 5%, transparent 16%),
-        radial-gradient(ellipse at 34% 94%, rgba(18, 213, 68, 0.65) 0 7%, transparent 18%),
-        radial-gradient(ellipse at 50% 98%, rgba(71, 255, 98, 0.78) 0 8%, transparent 22%),
-        radial-gradient(ellipse at 66% 94%, rgba(20, 220, 72, 0.62) 0 7%, transparent 18%),
-        radial-gradient(ellipse at 82% 96%, rgba(43, 255, 87, 0.64) 0 5%, transparent 16%),
-        linear-gradient(0deg, rgba(33, 255, 78, 0.55), transparent 42%);
-      filter: blur(5px);
-      opacity: 0.95;
+        radial-gradient(ellipse at 18% 96%, rgba(71, 240, 255, 0.45) 0 5%, transparent 16%),
+        radial-gradient(ellipse at 34% 94%, rgba(125, 255, 139, 0.32) 0 7%, transparent 18%),
+        radial-gradient(ellipse at 50% 98%, rgba(71, 240, 255, 0.58) 0 8%, transparent 22%),
+        radial-gradient(ellipse at 66% 94%, rgba(255, 209, 102, 0.24) 0 7%, transparent 18%),
+        radial-gradient(ellipse at 82% 96%, rgba(71, 240, 255, 0.42) 0 5%, transparent 16%),
+        linear-gradient(0deg, rgba(14, 27, 52, 0.72), transparent 48%);
+      filter: blur(6px);
+      opacity: 0.92;
       pointer-events: none;
     }
 
@@ -132,8 +220,9 @@
       position: absolute;
       inset: 0;
       background:
-        linear-gradient(90deg, rgba(0, 0, 0, 0.84), rgba(0, 0, 0, 0.34) 48%, rgba(0, 0, 0, 0.76)),
-        repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.025) 0 1px, transparent 1px 82px);
+        linear-gradient(90deg, rgba(3, 7, 16, 0.92), rgba(3, 7, 16, 0.46) 48%, rgba(3, 7, 16, 0.84)),
+        repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.03) 0 1px, transparent 1px 80px),
+        repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.02) 0 1px, transparent 1px 80px);
       pointer-events: none;
     }
 
@@ -145,24 +234,24 @@
 
     .eyebrow {
       margin: 0 0 12px;
-      color: #b9f2ec;
+      color: var(--accent);
       font-size: 14px;
       font-weight: 800;
       text-transform: uppercase;
-      letter-spacing: 1.5px;
+      letter-spacing: 0.22em;
     }
 
     h1 {
       margin: 0 0 18px;
       font-size: clamp(40px, 7vw, 78px);
       line-height: 0.98;
-      letter-spacing: 0;
+      letter-spacing: -0.04em;
     }
 
     .hero p {
       max-width: 600px;
       margin: 0 0 28px;
-      color: #eef9f8;
+      color: #d7e8f8;
       font-size: 19px;
     }
 
@@ -178,27 +267,18 @@
       justify-content: center;
       min-height: 46px;
       padding: 12px 18px;
-      color: #031006;
-      background: #39ff58;
-      border: 2px solid #39ff58;
-      border-radius: 6px;
-      text-decoration: none;
+      color: #04131c;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 999px;
       font-weight: 800;
+      box-shadow: 0 14px 30px rgba(71, 240, 255, 0.16);
     }
 
     .button.secondary {
-      color: #39ff58;
-      background: transparent;
-    }
-
-    .hero-media {
-      position: relative;
-      z-index: 1;
-      width: min(100%, 380px);
-      aspect-ratio: 1;
-      justify-self: center;
-      border-radius: 50%;
-      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.22);
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.03);
+      border-color: rgba(71, 240, 255, 0.22);
     }
 
     main section {
@@ -217,14 +297,14 @@
 
     h2 {
       margin: 0 0 10px;
-      color: #39ff58;
+      color: var(--accent);
       font-size: clamp(28px, 4vw, 42px);
       line-height: 1.15;
     }
 
     .section-heading p {
       margin: 0;
-      color: #b7c3cc;
+      color: var(--muted);
       font-size: 17px;
     }
 
@@ -237,10 +317,11 @@
     .service-card {
       min-height: 210px;
       padding: 24px;
-      background: #22282e;
-      border: 1px solid #3a424a;
-      border-radius: 8px;
-      box-shadow: 0 12px 32px rgba(28, 48, 64, 0.07);
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(16px);
     }
 
     .service-card strong {
@@ -250,26 +331,28 @@
       margin-bottom: 18px;
       display: grid;
       place-items: center;
-      color: #031006;
-      background: #39ff58;
-      border-radius: 8px;
+      color: #04131c;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      border-radius: 12px;
       font-size: 20px;
     }
 
     .service-card h3 {
       margin: 0 0 10px;
-      color: #f2f7fa;
+      color: var(--text);
       font-size: 21px;
     }
 
     .service-card p {
       margin: 0;
-      color: #b7c3cc;
+      color: var(--muted);
     }
 
     .about-band {
-      background: #20262b;
-      border-block: 1px solid #3a424a;
+      background:
+        linear-gradient(180deg, rgba(12, 20, 35, 0.74), rgba(12, 20, 35, 0.94)),
+        linear-gradient(90deg, rgba(71, 240, 255, 0.08), transparent 50%, rgba(125, 255, 139, 0.08));
+      border-block: 1px solid var(--line);
     }
 
     .about-layout {
@@ -287,14 +370,15 @@
 
     .stat {
       padding: 22px;
-      background: #22282e;
-      border: 1px solid #3a424a;
-      border-radius: 8px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      backdrop-filter: blur(16px);
     }
 
     .stat b {
       display: block;
-      color: #39ff58;
+      color: var(--accent-2);
       font-size: 30px;
       line-height: 1;
     }
@@ -302,38 +386,73 @@
     .stat span {
       display: block;
       margin-top: 8px;
-      color: #4e5d65;
+      color: var(--muted);
       font-size: 14px;
       font-weight: 700;
     }
 
     .contact-info {
       padding: 26px;
-      background: #22282e;
-      border: 1px solid #3a424a;
-      border-radius: 8px;
-      box-shadow: 0 12px 32px rgba(28, 48, 64, 0.07);
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(16px);
       max-width: 620px;
     }
 
     .contact-info p {
       margin: 0 0 14px;
-      color: #b7c3cc;
+      color: var(--muted);
     }
 
     .contact-info b {
-      color: #f2f7fa;
+      color: var(--text);
     }
 
     .site-footer {
-      padding: 26px 6%;
-      color:  #39ff58;;
-      background: #000000;
+      overflow: hidden;
+      padding: 0;
+      color: var(--text);
+      background: rgba(4, 8, 16, 0.96);
+      border-top: 1px solid var(--line);
       text-align: center;
+    }
+
+    .ticker {
+      display: flex;
+      width: max-content;
+      min-width: 100%;
+      white-space: nowrap;
+      gap: 3rem;
+      padding: 18px 0;
+      animation: ticker-left-to-right 22s linear infinite;
+    }
+
+    .ticker span {
+      display: inline-flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 0 1rem;
+      color: var(--accent);
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    .ticker span::before {
+      content: "|";
+      color: var(--accent-3);
+      font-size: 0.7rem;
     }
 
     .site-footer p {
       margin: 0;
+    }
+
+    @keyframes ticker-left-to-right {
+      from { transform: translateX(-50%); }
+      to { transform: translateX(0%); }
     }
 
     @media (max-width: 860px) {
@@ -388,16 +507,20 @@
       .button {
         width: 100%;
       }
+
+      .ticker {
+        gap: 2rem;
+        animation-duration: 16s;
+      }
     }
   </style>
 </head>
 <body>
   <header class="site-header">
     <a class="brand" href="#home" aria-label="SAM Private Ltd home">
-      <span class="brand-media">
-        <video autoplay muted loop playsinline poster="sam-logo.jpg">
+      <span class="brand-media" aria-hidden="true">
+        <video autoplay muted loop playsinline aria-hidden="true">
           <source src="sam-logo.mp4" type="video/mp4">
-          <img src="sam-logo.jpg" alt="SAM Private Ltd logo">
         </video>
       </span>
       <span>SAM Private Ltd</span>
@@ -422,11 +545,12 @@
         </div>
       </div>
 
-      <div class="hero-media" aria-label="SAM Private Ltd logo animation">
-        <video autoplay muted loop playsinline poster="sam-logo.jpg">
-          <source src="sam-logo.mp4" type="video/mp4">
-          <img src="sam-logo.jpg" alt="SAM Private Ltd logo">
-        </video>
+      <div class="hero-media hero-logo" aria-label="SAM Private Ltd logo">
+        <span class="logo-sat">
+          <video autoplay muted loop playsinline aria-hidden="true">
+            <source src="sam-logo.mp4" type="video/mp4">
+          </video>
+        </span>
       </div>
     </section>
 
@@ -500,7 +624,12 @@
   </main>
 
   <footer class="site-footer">
-    <p>&copy; 2026 SAM Private Ltd. All rights reserved.</p>
+    <div class="ticker" aria-label="Copyright notice">
+      <span>&copy; 2026 SAM Private Ltd. All rights reserved.</span>
+      <span>&copy; 2026 SAM Private Ltd. All rights reserved.</span>
+      <span>&copy; 2026 SAM Private Ltd. All rights reserved.</span>
+      <span>&copy; 2026 SAM Private Ltd. All rights reserved.</span>
+    </div>
   </footer>
 </body>
 </html>
